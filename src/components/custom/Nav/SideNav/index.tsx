@@ -11,9 +11,10 @@ import {
 } from "@/components/ui/sidebar";
 import { LayoutDashboard, ShieldCheck, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export function SideNavigation() {
+  const { pathname } = useLocation();
   const { open } = useSidebar();
   const navs: { url: string; label: string; icon: ReactNode }[] = [
     { icon: <LayoutDashboard />, url: "/", label: "Dashboard" },
@@ -39,16 +40,20 @@ export function SideNavigation() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                {navs.map((nav, index) => (
-                  <SidebarMenuButton key={`${nav.label} - ${index}`} asChild>
+              {navs.map((nav, index) => (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    className={nav.url == pathname ? "text-black bg-white" : ""}
+                    key={`${nav.label} - ${index}`}
+                    asChild
+                  >
                     <Link to={nav.url}>
                       {nav.icon}
                       <span>{nav.label}</span>
                     </Link>
                   </SidebarMenuButton>
-                ))}
-              </SidebarMenuItem>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
