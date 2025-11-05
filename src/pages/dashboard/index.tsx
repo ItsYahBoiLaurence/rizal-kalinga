@@ -1,8 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import Check from "/check.svg";
 import Error from "/error.svg";
 import Expense from "/expense.svg";
@@ -57,7 +53,7 @@ export default function Dashboard() {
       disbursementType: "Educational Assistance",
       appointmentDate: "Oct 19, 2025",
       status: "Pending Approved",
-      actions: ["view", "approve", "reject"],
+      actions: ["view"],
     },
     {
       referrenceNumber: "EDU-2025-202",

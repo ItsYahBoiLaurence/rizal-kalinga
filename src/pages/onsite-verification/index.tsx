@@ -71,7 +71,7 @@ export default function OnSiteVerification() {
       disbursementType: "Educational Assistance",
       appointmentDate: "Oct 19, 2025",
       status: "Pending Approved",
-      actions: ["view", "approve", "reject"],
+      actions: ["view"],
       firstName: "Bea",
       middleName: "C.",
       lastName: "Ramos",
