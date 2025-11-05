@@ -24,40 +24,39 @@ import FingerPrintScanner from "./FingerPrintScanner";
 import ImageCaptureComponent from "./ImageCapture";
 
 export type TFields = {
-  firstName: string,
-  middleName: string,
-  lastName: string,
-  suffix: string,
-  birthdate: string,
-  civilStatus: string,
-  citizenship: string,
-  contactNo: string,
-  email: string,
-  region: string,
-  province: string,
-  cityMunicipality: string,
-  barangay: string,
-  streetHouseNo: string,
-  fathersFirstName: string,
-  fathersMiddleName: string,
-  fathersLastName: string,
-  fathersSuffix: string,
-  fathersBirthPlace: string,
-  fathersOccupation: string,
-  mothersFirstName: string,
-  mothersMiddleName: string,
-  mothersLastName: string,
-  mothersSuffix: string,
-  mothersBirthPlace: string,
-  mothersOccupation: string,
-  b64fp: string,
-  img:string
-}
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  birthdate: string;
+  civilStatus: string;
+  citizenship: string;
+  contactNo: string;
+  email: string;
+  region: string;
+  province: string;
+  cityMunicipality: string;
+  barangay: string;
+  streetHouseNo: string;
+  fathersFirstName: string;
+  fathersMiddleName: string;
+  fathersLastName: string;
+  fathersSuffix: string;
+  fathersBirthPlace: string;
+  fathersOccupation: string;
+  mothersFirstName: string;
+  mothersMiddleName: string;
+  mothersLastName: string;
+  mothersSuffix: string;
+  mothersBirthPlace: string;
+  mothersOccupation: string;
+  b64fp: string;
+  img: string;
+};
 
 export default function ApplicantProfile() {
   const [verification, setVerification] = useState<boolean>(false);
-  const { selectedApplicant } = useApplicantStore();
-
+  const selectedApplicant = useApplicantStore((s) => s.selectedApplicant);
 
   console.log(selectedApplicant);
 
@@ -89,7 +88,7 @@ export default function ApplicantProfile() {
       mothersBirthPlace: "",
       mothersOccupation: "",
       b64fp: "",
-      img: ""
+      img: "",
     },
   });
 
@@ -122,24 +121,22 @@ export default function ApplicantProfile() {
         mothersSuffix: selectedApplicant.mothersSuffix,
         mothersBirthPlace: selectedApplicant.mothersBirthPlace,
         mothersOccupation: selectedApplicant.mothersOccupation,
-        img:""
+        img: "",
       });
     }
   }, [selectedApplicant, reset]);
 
-
   const { isSheetOpen, toggleSheet, submitForms } = useApplicantStore();
   const onsubmit: SubmitHandler<TFields> = async (data) => {
-    try{
-      const { supabaseData, error} = await submitForms(data)
-      if(error) throw error
-      console.log(supabaseData)
-      toggleSheet()
-    }catch(e){
-      console.log(e)
+    try {
+      const { supabaseData, error } = await submitForms(data);
+      if (error) throw error;
+      console.log(supabaseData);
+      toggleSheet();
+    } catch (e) {
+      console.log(e);
     }
-
-  }
+  };
 
   return (
     <Sheet
@@ -154,12 +151,19 @@ export default function ApplicantProfile() {
           <SheetTitle className="text-white">Applicant Details</SheetTitle>
           <SheetDescription></SheetDescription>
         </SheetHeader>
-        <form onSubmit={handleSubmit(onsubmit)} className="px-5 overflow-auto" id="user-form" >
+        <form
+          onSubmit={handleSubmit(onsubmit)}
+          className="px-5 overflow-auto"
+          id="user-form"
+        >
           {!verification ? (
             <div className="px-5 overflow-auto">
               <p className="text-xs text-right">
                 Referrence No.:
-                <span className="text-blue-800 font-bold"> {selectedApplicant?.referrenceNumber}</span>
+                <span className="text-blue-800 font-bold">
+                  {" "}
+                  {selectedApplicant?.referrenceNumber}
+                </span>
               </p>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-3">
@@ -233,7 +237,10 @@ export default function ApplicantProfile() {
                   </Field>
                   <Field className="gap-1">
                     <FieldLabel>Street / House no.</FieldLabel>
-                    <Input {...register("streetHouseNo")} className="uppercase" />
+                    <Input
+                      {...register("streetHouseNo")}
+                      className="uppercase"
+                    />
                   </Field>
                 </FieldGroup>
 
@@ -344,15 +351,44 @@ export default function ApplicantProfile() {
           ) : (
             <div className="px-5 flex flex-col gap-5 overflow-auto">
               <div className="grid gap-2">
-              <ImageCaptureComponent setValue={setValue}/>
-                <p>Name: <span className="font-bold">{selectedApplicant?.firstName} {selectedApplicant?.middleName} {selectedApplicant?.lastName} {selectedApplicant?.suffix} </span> </p>
-                <p>Date of Birth: <span className="font-bold">{selectedApplicant?.birthDate} </span> </p>
-                <p>Address: <span className="font-bold">{selectedApplicant?.region} {selectedApplicant?.province} {selectedApplicant?.cityMunicipality} {selectedApplicant?.barangay} {selectedApplicant?.streetHouseNo} </span> </p>
-                <p>Disbursement Type: <span className="font-bold">{selectedApplicant?.disbursementType} </span> </p>
-                <p>Reference No. : <span className="font-bold">{selectedApplicant?.referrenceNumber} </span> </p>
+                <ImageCaptureComponent setValue={setValue} />
+                <p>
+                  Name:{" "}
+                  <span className="font-bold">
+                    {selectedApplicant?.firstName}{" "}
+                    {selectedApplicant?.middleName}{" "}
+                    {selectedApplicant?.lastName} {selectedApplicant?.suffix}{" "}
+                  </span>{" "}
+                </p>
+                <p>
+                  Date of Birth:{" "}
+                  <span className="font-bold">
+                    {selectedApplicant?.birthDate}{" "}
+                  </span>{" "}
+                </p>
+                <p>
+                  Address:{" "}
+                  <span className="font-bold">
+                    {selectedApplicant?.region} {selectedApplicant?.province}{" "}
+                    {selectedApplicant?.cityMunicipality}{" "}
+                    {selectedApplicant?.barangay}{" "}
+                    {selectedApplicant?.streetHouseNo}{" "}
+                  </span>{" "}
+                </p>
+                <p>
+                  Disbursement Type:{" "}
+                  <span className="font-bold">
+                    {selectedApplicant?.disbursementType}{" "}
+                  </span>{" "}
+                </p>
+                <p>
+                  Reference No. :{" "}
+                  <span className="font-bold">
+                    {selectedApplicant?.referrenceNumber}{" "}
+                  </span>{" "}
+                </p>
               </div>
               <div>
-
                 <FingerPrintScanner setValue={setValue} />
               </div>
               <div>
@@ -396,13 +432,24 @@ export default function ApplicantProfile() {
           )}
         </form>
         <SheetFooter>
-          {!verification && <Button onClick={() => setVerification(true)}>
-            Proceed to Verification
-          </Button>}
-          {verification && <Button type="submit" form="user-form">
-            Submit Data
-          </Button>}
-          {verification && <Button className="bg-gray-200 hover:bg-gray-300 text-black" onClick={() => setVerification(false)}>Back</Button>}
+          {!verification && (
+            <Button onClick={() => setVerification(true)}>
+              Proceed to Verification
+            </Button>
+          )}
+          {verification && (
+            <Button type="submit" form="user-form">
+              Submit Data
+            </Button>
+          )}
+          {verification && (
+            <Button
+              className="bg-gray-200 hover:bg-gray-300 text-black"
+              onClick={() => setVerification(false)}
+            >
+              Back
+            </Button>
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>

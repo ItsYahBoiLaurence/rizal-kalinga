@@ -5,7 +5,13 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Search } from "lucide-react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -17,6 +23,7 @@ import {
 import ApplicantProfile from "./ApplicantProfile";
 import type { ApplicantType } from "@/types/applicant";
 import { useApplicantStore } from "@/store/applicantStore";
+import { Button } from "@/components/ui/button";
 
 export default function OnSiteVerification() {
   const { toggleSheet, setActiveApplicant } = useApplicantStore();
@@ -293,7 +300,19 @@ export default function OnSiteVerification() {
       </div>
       <Card className="p-2 gap-0">
         <CardHeader className="p-1">
-          <p className="text-xl font-semibold">Application Overview Table</p>
+          <CardTitle>
+            <p className="text-xl font-semibold">Application Overview Table</p>
+          </CardTitle>
+          <CardAction>
+            <Button
+              onClick={() => {
+                setActiveApplicant(null);
+                toggleSheet();
+              }}
+            >
+              Add new
+            </Button>
+          </CardAction>
         </CardHeader>
         <CardContent className="p-1">
           <Table>

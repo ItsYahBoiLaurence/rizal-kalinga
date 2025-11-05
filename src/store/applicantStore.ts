@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import type { TFields } from '@/pages/onsite-verification/ApplicantProfile'
 import type { ApplicantType } from '@/types/applicant'
-import type { PostgrestError, PostgrestSingleResponse } from '@supabase/supabase-js'
+import type { PostgrestError } from '@supabase/supabase-js'
 import { create } from 'zustand'
 
 type ApplicantState = {
@@ -11,7 +11,7 @@ type ApplicantState = {
 
 type ApplicantActions = {
     toggleSheet: () => void
-    setActiveApplicant: (applicant: ApplicantType) => void
+    setActiveApplicant: (applicant: ApplicantType | null) => void
     submitForms:(data: TFields) => Promise<{ supabaseData: any[] | null; error: PostgrestError | null; }>
 }
 
